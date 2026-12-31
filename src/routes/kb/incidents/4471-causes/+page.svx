@@ -1,50 +1,39 @@
 ---
 layout: runbook
-title: '#4471 · date reports split by cause'
+title: '#4471 · two problems, not one'
 owner: support desk
-status: known
-reviewed: 2026-10-04
-signature: tomkaz
+status: living
+reviewed: 2026-12-31
+signature: v1.eyJzdWIiOiI1MTU4IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTg2NzU5MDksImV4cCI6MTc5ODc2MjMwOX0.lqe-m8FRJoE9B8vUByFEo4R9-4CPXu6RE038kJMkDdk
 ---
 
 <script>
   import CauseTable from '#lib/kb/CauseTable.svelte';
   import Callout from '#lib/kb/Callout.svelte';
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
+  const signature = 'v1.eyJzdWIiOiI1MTU4IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTg2NzU5MDksImV4cCI6MTc5ODc2MjMwOX0.lqe-m8FRJoE9B8vUByFEo4R9-4CPXu6RE038kJMkDdk';
 </script>
 
-Ticket #4471 contains **412 unique reports**. The export has 427 rows because 15 reports appear
-in overlapping export pages; report ID is the deduplication key.
+#4471 merged every date report into one known parser bug. The export shows two causes. Cause follows the tenant locale and booking form, not the subject line or intake tag.
 
-The ticket was filed as one parser defect. The tenant-aware KB logic shows two separate causes,
-so they are tracked separately in this repository:
+<Callout kind="warn">
+#4471 is not one issue. The booking-v3 hint reports need their own ticket.
+</Callout>
 
-1. [shared month-first parser](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/1) — **379 reports**;
-2. [booking-v3 date hint](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/2) — **33 reports**.
+## What was merged
 
 <CauseTable ticket={4471} />
 
-## Parser: 379 reports
+## Parser
 
-The shared parser reads every date month first. Tenants in this export write dates day first, so
-an ambiguous value such as `07/04` can become 4 July rather than 7 April. This group includes
-app, email and booking-form reports across all 11 tenants.
+The shared parser reads every date month first. A day-first tenant's dates come out flipped: 7 April becomes 4 July. App, email, and booking-v2 form reports belong to this cause. It accounts for **379 reports**.
 
-## Booking-v3 hint: 33 reports
+## Booking-v3 hint
 
-Three day-first tenants use booking-v3. Its form displays `MM/DD/YYYY`, which tells people to
-enter dates in the wrong order for their tenant. These are form reports and require a form-hint
-fix, not only a parser fix.
+booking-v3 prints `MM/DD/YYYY` under the date field. People type what the hint says, while the day-first tenant form reads the date in the opposite order. The same symptom has a different cause. It accounts for **33 reports**.
 
-<Callout>
-The two causes share a symptom—an appointment lands on the wrong day—but the tenant form and
-channel identify which change prevents the report. Keep their engineering work separate.
-</Callout>
+## Why they sat in one ticket
 
-## Triage note
+Triage merges on subject ([decision 0001](/kb/decisions/0001-dedupe-by-subject)). Intake tags come from the browser locale, which can disagree with the tenant. Neither identifies the root cause. The engineering tickets are [parser](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/1) and [hint](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/2).
 
-Intake metadata is only a guess: 15 hint reports were tagged `parser`, while 23 parser reports
-were tagged `hint`. The counts above use the tenant locale and booking-form configuration from
-the export.
-
-<RenderStamp signature="tomkaz" />
+<RenderStamp {signature} />

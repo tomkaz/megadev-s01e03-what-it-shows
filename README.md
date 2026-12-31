@@ -20,6 +20,8 @@ src/lib/layouts/    the frame every page shares
 src/lib/data/       exports from the ticket system
 ```
 
+#4471 is two causes, not one. The page is `src/routes/kb/incidents/4471-causes/+page.svx`. The desk view is `rendered/kb/incidents/4471-causes.html`. Tickets for each cause are GitHub issues in this repo.
+
 ## Conventions
 
 - Words in the page, logic in `src/lib` (imported as `#lib/…`). A number that can be computed belongs in a component.

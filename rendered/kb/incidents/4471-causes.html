@@ -1,26 +1,6 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>#4471 · date reports split by cause · support kb</title>
-</head>
-<body>
-  <main>
-    <p>support desk · kb</p>
-    <h1>#4471 · date reports split by cause</h1>
-    <p>owner <strong>support desk</strong> · status <strong>known</strong> · reviewed 2026-10-04</p>
-    <p>Ticket #4471 contains <strong>412 unique reports</strong>. The export has 427 rows because 15 reports appear in overlapping export pages; report ID is the deduplication key.</p>
-    <h2>Separate causes</h2>
-    <ol>
-      <li><a href="https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/1">Shared month-first parser</a> — <strong>379 reports</strong>.</li>
-      <li><a href="https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/2">Booking-v3 date hint</a> — <strong>33 reports</strong>.</li>
-    </ol>
-    <h2>Parser: 379 reports</h2>
-    <p>The shared parser reads every date month first. Day-first tenant dates can therefore land on the wrong day.</p>
-    <h2>Booking-v3 hint: 33 reports</h2>
-    <p>Three day-first tenants use booking-v3, whose form shows MM/DD/YYYY. This is a separate form-hint defect.</p>
-    <p>desk ref <strong>DR-W9SN-FTV7</strong></p>
-  </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>#4471 · two problems, not one · support kb</title></head>
+<body><main><p>support desk · kb</p><h1>#4471 · two problems, not one</h1><p>owner <strong>support desk</strong> · status <strong>living</strong> · reviewed 2026-12-31</p>
+<p>#4471 merged 412 unique date reports into one known parser bug. The export shows two causes, determined by tenant locale and booking form.</p>
+<h2>What was merged</h2><table><thead><tr><th>cause</th><th>reports</th><th>tickets</th></tr></thead><tbody><tr><td>parser</td><td>379</td><td><a href="https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/1">Issue #1</a></td></tr><tr><td>hint</td><td>33</td><td><a href="https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/2">Issue #2</a></td></tr></tbody></table>
+<h2>Parser</h2><p>The shared parser reads dates month first. Day-first tenant dates can land on the wrong day.</p><h2>Booking-v3 hint</h2><p>booking-v3 shows MM/DD/YYYY to day-first tenants. The form hint is a separate cause.</p><h2>Why they sat in one ticket</h2><p>Triage merges on subject and intake tags use browser locale. Neither identifies the cause.</p><p>desk ref <strong>DR-BA7F-2P0M</strong></p></main></body></html>
