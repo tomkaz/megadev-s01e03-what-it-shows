@@ -32,6 +32,10 @@ The shared parser reads every date month first. A day-first tenant's dates come 
 
 booking-v3 prints `MM/DD/YYYY` under the date field. People type what the hint says, while the day-first tenant form reads the date in the opposite order. The same symptom has a different cause. It accounts for **33 reports**.
 
+## One-day move reports
+
+Five reports say a date moved exactly one day: `R-41202`, `R-41209`, `R-41236`, `R-41344` and `R-41620`. The export marks them for review, but does not prove a separate cause. A timezone explanation would be a guess. They remain counted under parser by tenant, while [issue #3](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/3) records the signal and is closed as a duplicate.
+
 ## Why they sat in one ticket
 
 Triage merges on subject ([decision 0001](/kb/decisions/0001-dedupe-by-subject)). Intake tags come from the browser locale, which can disagree with the tenant. Neither identifies the root cause. The engineering tickets are [parser](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/1) and [hint](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/2).
