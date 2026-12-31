@@ -32,6 +32,15 @@ The shared parser reads every date month first. A day-first tenant's dates come 
 
 booking-v3 prints `MM/DD/YYYY` under the date field. People type what the hint says, while the day-first tenant form reads the date in the opposite order. The same symptom has a different cause. It accounts for **33 reports**.
 
+## 5 October: engineering update
+
+Engineering closed #4471 on 5 October.
+
+- `parser` — **fixed** — `fix(dates): parse dd/mm for eu locales`
+- `hint` — **won't fix** — booking-v3 form retired
+
+The parser ticket is closed as completed. The hint ticket is closed as not planned because retirement, rather than a code change, removed the form.
+
 ## One-day move reports
 
 Five reports say a date moved exactly one day: `R-41202`, `R-41209`, `R-41236`, `R-41344` and `R-41620`. The export marks them for review, but does not prove a separate cause. A timezone explanation would be a guess. They remain counted under parser by tenant, while [issue #3](https://github.com/tomkaz/megadev-s01e03-what-it-shows/issues/3) records the signal and is closed as a duplicate.
